@@ -1,0 +1,21 @@
+name: unpack3
+on: push
+permissions:
+  contents: write
+jobs:
+  unpack:
+    if: github.event.head_commit.message == 'unpack3'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          set -x
+          unzip -o AgentDeck-1.0.0rc1.zip -d /tmp/src
+          rm -rf /tmp/src/AgentDeck/.github
+          cp -a /tmp/src/AgentDeck/. .
+          rm -f AgentDeck-1.0.0rc1.zip
+          git config user.name kunkun9624
+          git config user.email ctrpxhz666@gmail.com
+          git add -A
+          git commit -m "AgentDeck 1.0.0rc1"
+          git push
