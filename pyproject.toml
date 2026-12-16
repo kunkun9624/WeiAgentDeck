@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentdeck"
+version = "1.0.0rc1"
+description = "A Chinese-first, mobile control desk for local and hosted AI assistants."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "AgentDeck contributors"}]
+keywords = ["cli", "pwa", "local", "coding-assistants", "task-queue"]
+dependencies = []
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+vault = ["cryptography>=42"]
+
+[project.scripts]
+agentdeck = "agentdeck.__main__:main"
+
+[tool.setuptools]
+packages = ["agentdeck", "agentdeck.static"]
+
+[tool.setuptools.package-data]
+"agentdeck.static" = ["*.html", "*.js", "*.css", "*.webmanifest", "*.png", "*.svg"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--strict-markers"

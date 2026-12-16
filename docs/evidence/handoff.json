@@ -1,0 +1,874 @@
+[
+  {
+    "archive": "agentdeck-handoff-bundle.zip",
+    "bytes": 2135922,
+    "sha256": "61816919e3d759d7dcc61bc6c5bcfbefd0350dcad24bcc772099c1b43e0211c1",
+    "crc_and_extracted_bytes_match": true,
+    "entries": [
+      {
+        "name": "agentdeck-consultation-record.txt",
+        "bytes": 2142,
+        "sha256": "13ae96c0ff0a519a4d83bfe27421ee471e007823ef39ddec601b8e8e8548df1a"
+      },
+      {
+        "name": "AgentDeck-v0.1.0.zip",
+        "bytes": 564222,
+        "sha256": "c5baf302f12a7ef3bcc9b10f36e243324e6c930c891421fa119e58537851c35d"
+      },
+      {
+        "name": "AgentDeck-v0.2.0.zip",
+        "bytes": 772698,
+        "sha256": "d4a229844e64a43279d37fd4777d98e31f2c1dc4c0b05e1292971226e8d09751"
+      },
+      {
+        "name": "AgentDeck-v1.0.0-dev.zip",
+        "bytes": 796838,
+        "sha256": "3a224973900385bb963eadb93e0d7aa8adcbd6c4b4b3de5f72c6a9a0fe979516"
+      }
+    ]
+  },
+  {
+    "archive": "AgentDeck-v0.1.0.zip",
+    "bytes": 564222,
+    "sha256": "c5baf302f12a7ef3bcc9b10f36e243324e6c930c891421fa119e58537851c35d",
+    "crc_and_extracted_bytes_match": true,
+    "entries": [
+      {
+        "name": "AgentDeck/.github/workflows/ci.yml",
+        "bytes": 812,
+        "sha256": "8a3c3184763c8776db7ff4446596af947d02f782db335d569fa5812d38566b20"
+      },
+      {
+        "name": "AgentDeck/.gitignore",
+        "bytes": 223,
+        "sha256": "d2200a7571616eb0aa0054f4a63adfff89e43639c1980df54f26345abdc3f755"
+      },
+      {
+        "name": "AgentDeck/CHANGELOG.md",
+        "bytes": 1512,
+        "sha256": "35ecd003c35f20d68f26b47a2055ddef2ab2f614704ff7d91594205d4307f14c"
+      },
+      {
+        "name": "AgentDeck/CONTRIBUTING.md",
+        "bytes": 6750,
+        "sha256": "934952a96ab385547852024ef0ca71ace38a19681b79b9d26a4b7e7bd23b0c87"
+      },
+      {
+        "name": "AgentDeck/LICENSE",
+        "bytes": 1079,
+        "sha256": "88977e7168266dd8c506d68bed02f6c5df40f26ccb59e77dd42661e0829419d7"
+      },
+      {
+        "name": "AgentDeck/MANIFEST.in",
+        "bytes": 148,
+        "sha256": "7cd7cba83dd5c74bcbb79ad06799f5b4b98756af645561bd958558b44a30fc10"
+      },
+      {
+        "name": "AgentDeck/README.md",
+        "bytes": 13439,
+        "sha256": "b98d0562410868d1cf25a3d48afd9d06d18c463d6065d5a52727e5786a098c57"
+      },
+      {
+        "name": "AgentDeck/README.zh-CN.md",
+        "bytes": 13144,
+        "sha256": "7574ba904d2f81e39baf1fe50a813dd69f732b3eacabcff999b096dca994ae2a"
+      },
+      {
+        "name": "AgentDeck/SECURITY.md",
+        "bytes": 5104,
+        "sha256": "86db620fcf5bdb7e6994c08823a81dd6b6885c1771abbc9d9879a1f544a54d50"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__init__.py",
+        "bytes": 108,
+        "sha256": "f401dea79e619b6628b0952d4efe7af787aff1f62824b5d48a62cd00474cf7e2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__main__.py",
+        "bytes": 6044,
+        "sha256": "e5cd9efac4cdd5edb3191c26a8904c3237766f09f5dfe27704d78afaa8ad733c"
+      },
+      {
+        "name": "AgentDeck/agentdeck/adapters.py",
+        "bytes": 14138,
+        "sha256": "11b152160580fef6dc97771ec6791edfdbeea7d216ee1fc0a088655449c2e714"
+      },
+      {
+        "name": "AgentDeck/agentdeck/config.py",
+        "bytes": 3025,
+        "sha256": "dc36213af9b7013ae18beb6242033d988019e73452cefaf48e9d8f75a0f7474e"
+      },
+      {
+        "name": "AgentDeck/agentdeck/qr.py",
+        "bytes": 5118,
+        "sha256": "bd596b8b13f3b1fe2b06a0396b720fc99d74205fc53bf699e94739c9d807bb03"
+      },
+      {
+        "name": "AgentDeck/agentdeck/scheduler.py",
+        "bytes": 6036,
+        "sha256": "5542c79ac3fc8d51c67f2a32e562eda2ac1c5a79c88faee2443ba25db7d4ea67"
+      },
+      {
+        "name": "AgentDeck/agentdeck/security.py",
+        "bytes": 2329,
+        "sha256": "a5694229941ab017fd3478d8011c84e0901966092ab02a1a0aeda02058764d6f"
+      },
+      {
+        "name": "AgentDeck/agentdeck/server.py",
+        "bytes": 14043,
+        "sha256": "defa538692a823a972fed4e7abf532e46b8dd8e5ce6ae94901ddb0ea714551e6"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/app.js",
+        "bytes": 32533,
+        "sha256": "7fcd1089843e2f8eb63dc5c023e9f02df1b0a5391896ca90af9f732428daff63"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/deck.svg",
+        "bytes": 3106,
+        "sha256": "d7ac86dcb64d91c3d6511369d4d0e219e3ff9b64177ba41c6c77d6c89ae0b17a"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-192.png",
+        "bytes": 4317,
+        "sha256": "4ab983007508d54991efb938c6d2fec8118a04e4afeeae4808d5522f2ab9c313"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-512.png",
+        "bytes": 16686,
+        "sha256": "504fc73c5b9e1056100560038fcaddb60088da4839028d8ce6208970573be208"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon.svg",
+        "bytes": 493,
+        "sha256": "68d75d3449c2caa42fac7a330a9afbc971153702a888eaae949beb79c6fa04fa"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/index.html",
+        "bytes": 3254,
+        "sha256": "cbceb4f2d354165a06810969b6140b775d67576a61acaca7529b0bff38d01afa"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/manifest.webmanifest",
+        "bytes": 520,
+        "sha256": "16951db8e6f595eee2455a9c0cf39d8ba71257e8e6e6377c1acdb530936369ba"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/style.css",
+        "bytes": 17961,
+        "sha256": "3c6e3325acceca1e38a2972d95e16773e98b38d2844c2172d3d2e7b4d9ae65c8"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sw.js",
+        "bytes": 1335,
+        "sha256": "2052deeef4128bf174ac71542f10e7c81f4a1e207b6ba0cbb0324de0026487f1"
+      },
+      {
+        "name": "AgentDeck/agentdeck/store.py",
+        "bytes": 15879,
+        "sha256": "40d39942b173f42be1402dc26cebcd0868ff35dc5fff659465db7ce2024eae0e"
+      },
+      {
+        "name": "AgentDeck/commands.example.json",
+        "bytes": 171,
+        "sha256": "273d8413bc0e26b9be4e2c3105ff7016b544cd38b6234b9a2578a7f478141f53"
+      },
+      {
+        "name": "AgentDeck/docs/desktop.png",
+        "bytes": 132851,
+        "sha256": "cf880487d6a8ca6e1406935a7abdbc12c260fa69f2a9bfa849fe4f8ea2b4513f"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-board.png",
+        "bytes": 179860,
+        "sha256": "af99465efe5664e6bb408491c5c8bb595f47473c9cfb64335c162767007f28bb"
+      },
+      {
+        "name": "AgentDeck/docs/mobile.png",
+        "bytes": 168285,
+        "sha256": "b17cf2ac880be396cb947ba87c35229cee6419f8c60c75b17c33c7e44a7ee8cd"
+      },
+      {
+        "name": "AgentDeck/pyproject.toml",
+        "bytes": 817,
+        "sha256": "b7e47017c42f239f1fabea52b0b848ecf2c2ebdde59279ca1a261d4431d3785f"
+      },
+      {
+        "name": "AgentDeck/tests/conftest.py",
+        "bytes": 3409,
+        "sha256": "d4cda100982aabb8ed5ff4620552bca05574c3a9ecb899cfb9120f8a5c8ab537"
+      },
+      {
+        "name": "AgentDeck/tests/test_adapters.py",
+        "bytes": 6855,
+        "sha256": "05b1e697aa389a71cfe195de42edda3401b56666790b1e3ae0ed1f31daf4699e"
+      },
+      {
+        "name": "AgentDeck/tests/test_api.py",
+        "bytes": 8327,
+        "sha256": "4b67f6e4ec93b9789c26f4c0b3019a942187171082725480864009f417f457db"
+      },
+      {
+        "name": "AgentDeck/tests/test_config.py",
+        "bytes": 4619,
+        "sha256": "648aea7dd71d7862b5dfcb76a7915ca755a0086e9a3e717b25dfcd467460c831"
+      },
+      {
+        "name": "AgentDeck/tests/test_qr.py",
+        "bytes": 1534,
+        "sha256": "e5b145bace2b059b4be92d51143cb31ab0e425fa2495bfebe39f63f5103f7eb3"
+      },
+      {
+        "name": "AgentDeck/tests/test_redaction.py",
+        "bytes": 1415,
+        "sha256": "a9c87c4782ad5574e10a090dd43713d9057e750ab0d9ea4dcf4d1750729a17ed"
+      },
+      {
+        "name": "AgentDeck/tests/test_scheduler.py",
+        "bytes": 3605,
+        "sha256": "8f031b83e65c720cb7d7022d06db54ff132532c4c55d3acd5b2da30638f9d988"
+      },
+      {
+        "name": "AgentDeck/tests/test_store.py",
+        "bytes": 5095,
+        "sha256": "d546b0c78893cb55f92158302c725b160d240808d85fa441b95a647eefd2cbe3"
+      }
+    ]
+  },
+  {
+    "archive": "AgentDeck-v0.2.0.zip",
+    "bytes": 772698,
+    "sha256": "d4a229844e64a43279d37fd4777d98e31f2c1dc4c0b05e1292971226e8d09751",
+    "crc_and_extracted_bytes_match": true,
+    "entries": [
+      {
+        "name": "AgentDeck/.github/workflows/ci.yml",
+        "bytes": 812,
+        "sha256": "8a3c3184763c8776db7ff4446596af947d02f782db335d569fa5812d38566b20"
+      },
+      {
+        "name": "AgentDeck/.gitignore",
+        "bytes": 223,
+        "sha256": "d2200a7571616eb0aa0054f4a63adfff89e43639c1980df54f26345abdc3f755"
+      },
+      {
+        "name": "AgentDeck/CHANGELOG.md",
+        "bytes": 3117,
+        "sha256": "9de68945f3d9cbe0ad16971bfa49974271a032bb730b755d74b5081ae5fa32c5"
+      },
+      {
+        "name": "AgentDeck/CONTRIBUTING.md",
+        "bytes": 8390,
+        "sha256": "4a7098729a844d944941ee3ac2f73921ee3f05b1ad475f157ec005963ac4431b"
+      },
+      {
+        "name": "AgentDeck/LICENSE",
+        "bytes": 1079,
+        "sha256": "88977e7168266dd8c506d68bed02f6c5df40f26ccb59e77dd42661e0829419d7"
+      },
+      {
+        "name": "AgentDeck/MANIFEST.in",
+        "bytes": 179,
+        "sha256": "c33624e4c7bd0c42a249c77d7adf0c37f59301f01feab743bdd22cdbc027fdf4"
+      },
+      {
+        "name": "AgentDeck/README.md",
+        "bytes": 15240,
+        "sha256": "f89b10c1032f617afd224255a0cf33ebc2728c03c8d3658bade18f21d3b34d4c"
+      },
+      {
+        "name": "AgentDeck/README.zh-CN.md",
+        "bytes": 14994,
+        "sha256": "c1246bc1251c5a27c351925cf600335e857c322b33101e8f53832dd113b220f5"
+      },
+      {
+        "name": "AgentDeck/SECURITY.md",
+        "bytes": 5359,
+        "sha256": "035b235634ba7b75664a6d58710dc3b684bbf9bdc31ca7bd4addcbc09ede9e83"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__init__.py",
+        "bytes": 108,
+        "sha256": "a0d24d4523f6a2b1b2d30f5b604d45351c94500e2c90cf3d856f531bef4d6e88"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__main__.py",
+        "bytes": 6044,
+        "sha256": "e5cd9efac4cdd5edb3191c26a8904c3237766f09f5dfe27704d78afaa8ad733c"
+      },
+      {
+        "name": "AgentDeck/agentdeck/adapters.py",
+        "bytes": 14439,
+        "sha256": "c157d36e05abd64fdd67ba716cd37f47db3a7586aa1acb991e01ad3b9f4240e6"
+      },
+      {
+        "name": "AgentDeck/agentdeck/config.py",
+        "bytes": 3025,
+        "sha256": "dc36213af9b7013ae18beb6242033d988019e73452cefaf48e9d8f75a0f7474e"
+      },
+      {
+        "name": "AgentDeck/agentdeck/qr.py",
+        "bytes": 5118,
+        "sha256": "bd596b8b13f3b1fe2b06a0396b720fc99d74205fc53bf699e94739c9d807bb03"
+      },
+      {
+        "name": "AgentDeck/agentdeck/scheduler.py",
+        "bytes": 6036,
+        "sha256": "5542c79ac3fc8d51c67f2a32e562eda2ac1c5a79c88faee2443ba25db7d4ea67"
+      },
+      {
+        "name": "AgentDeck/agentdeck/security.py",
+        "bytes": 2329,
+        "sha256": "a5694229941ab017fd3478d8011c84e0901966092ab02a1a0aeda02058764d6f"
+      },
+      {
+        "name": "AgentDeck/agentdeck/server.py",
+        "bytes": 14586,
+        "sha256": "63b9e73377a818951d8ef00e423d44cdb1d53f94da413ccb4bf4ae6dcc22ed28"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/app.js",
+        "bytes": 42130,
+        "sha256": "e3fbca1bcd6aa4d625dd948285c0b2ca6ff0076a341c9c3d56ca05b83e41bbb2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/base.css",
+        "bytes": 6768,
+        "sha256": "247f202be9e04f62ff2147efeb4a507aac3e430aa5e715daaa7bb916dc48a9dd"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/deck.svg",
+        "bytes": 939,
+        "sha256": "91d9713f5905b2e96db62873a37818f01115ee493bc646707eb4a8af611dd756"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-192.png",
+        "bytes": 3482,
+        "sha256": "6e957606e240775006d40a8bbd95986f5850bb3c00c991afd7e6c230f83539bd"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-512.png",
+        "bytes": 10125,
+        "sha256": "c7a1f4ffb3f0e433f9f38429bdccde981e6b8b9c791d4cd9ba866cde13e69082"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon.svg",
+        "bytes": 287,
+        "sha256": "0001b6fc570a67e92ad9e33efa989ac617606a433128d4cee686a550a48c2e0d"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icons.js",
+        "bytes": 5596,
+        "sha256": "c5e461e6b5ef282a4e060881b05bc077d4f14b4777677b0983a07d299298a600"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/index.html",
+        "bytes": 5928,
+        "sha256": "1186d1d13bcaa22840c079403fe19ae5f3cc93bd127271f2ecc1180027a990d0"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/manifest.webmanifest",
+        "bytes": 531,
+        "sha256": "2a610769db719ee8f4a7297f3eb98ee46ae3fa1af2976a06289ce46957bbc373"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/mobile.css",
+        "bytes": 6619,
+        "sha256": "39f132ac8fb6f234e8216b84d985c98d5394d092616b8ceee626e106f1a093de"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/mobile.js",
+        "bytes": 3605,
+        "sha256": "85a95de83117a4e5f08e37350379fb479b5d179507fcff277e0d3b24c112a402"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/review.css",
+        "bytes": 8497,
+        "sha256": "2998393e4ef1edc8613cacb2f7668d4462bb22bee3ec8ddf0e70d04a73bceb79"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/review.js",
+        "bytes": 13745,
+        "sha256": "061d3d145229c86aee1b6c1b370b1c2aa976fa31e7249c97d918e8b15aa0eca4"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sidebar.css",
+        "bytes": 7636,
+        "sha256": "651d1d3c1af84a22bd89c66aecc4ccba7e64708e817df9cc1435700c50579df2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sidebar.js",
+        "bytes": 12277,
+        "sha256": "c4a988294ad6dd473ea04af0dc6cb1d32302cda3f539f5d65dca86fc213ad04a"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/style.css",
+        "bytes": 11414,
+        "sha256": "e232ee96b2e4424c175db5a9614f59041276465936e5ec76f9e3530751518a57"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sw.js",
+        "bytes": 1486,
+        "sha256": "264a0fe23e4053152ae314d329fdea91d8d2c60d485674ec31a480102db186ee"
+      },
+      {
+        "name": "AgentDeck/agentdeck/store.py",
+        "bytes": 16429,
+        "sha256": "36aaaac616b2629664e2ef75a5c0b61c3a5f8c084db259ad2bbc7a30dd0bb0aa"
+      },
+      {
+        "name": "AgentDeck/commands.example.json",
+        "bytes": 171,
+        "sha256": "273d8413bc0e26b9be4e2c3105ff7016b544cd38b6234b9a2578a7f478141f53"
+      },
+      {
+        "name": "AgentDeck/docs/desktop.png",
+        "bytes": 166258,
+        "sha256": "4ebc7a0f053f27da142e4ee9f1de0dad35947335555a0fbb0e02c173ff415cea"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-board.png",
+        "bytes": 146558,
+        "sha256": "8f567bdde81bad19ae3bc595dd55e7c566a6ac625d1370e65b2545f0ce2966a2"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-thread.png",
+        "bytes": 136729,
+        "sha256": "2e160a1f06f020cb3c7fd8b1a1582fe42d7b2a6f8da861039a4e304f77da266c"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-usage.png",
+        "bytes": 100314,
+        "sha256": "1639f07092652442721c02b5d99ecc274bce29826a21383dfc6a45018cae6069"
+      },
+      {
+        "name": "AgentDeck/docs/mobile.png",
+        "bytes": 146030,
+        "sha256": "b137691a6e6856568d9914199b94b3e915dc9b8b83dc025e86a19b926cfc394d"
+      },
+      {
+        "name": "AgentDeck/pyproject.toml",
+        "bytes": 817,
+        "sha256": "50e4582692b4c3e95e07cba1b2d62207e951bd1149eb7aef7f8075235a45fd93"
+      },
+      {
+        "name": "AgentDeck/tests/conftest.py",
+        "bytes": 3409,
+        "sha256": "d4cda100982aabb8ed5ff4620552bca05574c3a9ecb899cfb9120f8a5c8ab537"
+      },
+      {
+        "name": "AgentDeck/tests/test_adapters.py",
+        "bytes": 6855,
+        "sha256": "05b1e697aa389a71cfe195de42edda3401b56666790b1e3ae0ed1f31daf4699e"
+      },
+      {
+        "name": "AgentDeck/tests/test_api.py",
+        "bytes": 8327,
+        "sha256": "4b67f6e4ec93b9789c26f4c0b3019a942187171082725480864009f417f457db"
+      },
+      {
+        "name": "AgentDeck/tests/test_config.py",
+        "bytes": 4619,
+        "sha256": "648aea7dd71d7862b5dfcb76a7915ca755a0086e9a3e717b25dfcd467460c831"
+      },
+      {
+        "name": "AgentDeck/tests/test_qr.py",
+        "bytes": 1534,
+        "sha256": "e5b145bace2b059b4be92d51143cb31ab0e425fa2495bfebe39f63f5103f7eb3"
+      },
+      {
+        "name": "AgentDeck/tests/test_redaction.py",
+        "bytes": 1415,
+        "sha256": "a9c87c4782ad5574e10a090dd43713d9057e750ab0d9ea4dcf4d1750729a17ed"
+      },
+      {
+        "name": "AgentDeck/tests/test_scheduler.py",
+        "bytes": 3605,
+        "sha256": "8f031b83e65c720cb7d7022d06db54ff132532c4c55d3acd5b2da30638f9d988"
+      },
+      {
+        "name": "AgentDeck/tests/test_store.py",
+        "bytes": 5095,
+        "sha256": "d546b0c78893cb55f92158302c725b160d240808d85fa441b95a647eefd2cbe3"
+      },
+      {
+        "name": "AgentDeck/tests/test_ui.py",
+        "bytes": 10500,
+        "sha256": "078e2834b25026bf2dfc91f8312c51ebdd2d77cc94987ff0e648f75be8bc3436"
+      },
+      {
+        "name": "AgentDeck/tools/browser_check.py",
+        "bytes": 13714,
+        "sha256": "00a1f3f0e38a7dbc22801281ea7237bb92d21f8d4acebc21c04c9d48218a3d42"
+      }
+    ]
+  },
+  {
+    "archive": "AgentDeck-v1.0.0-dev.zip",
+    "bytes": 796838,
+    "sha256": "3a224973900385bb963eadb93e0d7aa8adcbd6c4b4b3de5f72c6a9a0fe979516",
+    "crc_and_extracted_bytes_match": true,
+    "entries": [
+      {
+        "name": "AgentDeck/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/LICENSE",
+        "bytes": 1079,
+        "sha256": "88977e7168266dd8c506d68bed02f6c5df40f26ccb59e77dd42661e0829419d7"
+      },
+      {
+        "name": "AgentDeck/README.md",
+        "bytes": 17389,
+        "sha256": "779ac1ce0867ba3c326b558d8830a792620e3036f9011d54516e28e941dcffd0"
+      },
+      {
+        "name": "AgentDeck/tests/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/tests/test_adapters.py",
+        "bytes": 6855,
+        "sha256": "05b1e697aa389a71cfe195de42edda3401b56666790b1e3ae0ed1f31daf4699e"
+      },
+      {
+        "name": "AgentDeck/tests/test_redaction.py",
+        "bytes": 1415,
+        "sha256": "a9c87c4782ad5574e10a090dd43713d9057e750ab0d9ea4dcf4d1750729a17ed"
+      },
+      {
+        "name": "AgentDeck/tests/test_ui.py",
+        "bytes": 10825,
+        "sha256": "b79d23cd8479f839923a800a335ce7bf6beb023c846017ed1170184327cef801"
+      },
+      {
+        "name": "AgentDeck/tests/test_store.py",
+        "bytes": 5095,
+        "sha256": "d546b0c78893cb55f92158302c725b160d240808d85fa441b95a647eefd2cbe3"
+      },
+      {
+        "name": "AgentDeck/tests/test_scheduler.py",
+        "bytes": 3605,
+        "sha256": "8f031b83e65c720cb7d7022d06db54ff132532c4c55d3acd5b2da30638f9d988"
+      },
+      {
+        "name": "AgentDeck/tests/test_api.py",
+        "bytes": 12255,
+        "sha256": "56422ea5ceed08569f69734953fe60be90e032785835fa09a349edd18d3227f3"
+      },
+      {
+        "name": "AgentDeck/tests/test_models_v1.py",
+        "bytes": 3152,
+        "sha256": "88d0242dc1fe9f652f1ec43379d9bc990f957e4e50393bb2f066e5d987ed0061"
+      },
+      {
+        "name": "AgentDeck/tests/test_remote_v1.py",
+        "bytes": 229,
+        "sha256": "04833e3aa543fa4c23c93939dd884a10a4e7d301da12e42dba770a5ee0c1bb7d"
+      },
+      {
+        "name": "AgentDeck/tests/test_qr.py",
+        "bytes": 1534,
+        "sha256": "e5b145bace2b059b4be92d51143cb31ab0e425fa2495bfebe39f63f5103f7eb3"
+      },
+      {
+        "name": "AgentDeck/tests/test_config.py",
+        "bytes": 4619,
+        "sha256": "648aea7dd71d7862b5dfcb76a7915ca755a0086e9a3e717b25dfcd467460c831"
+      },
+      {
+        "name": "AgentDeck/tests/conftest.py",
+        "bytes": 3409,
+        "sha256": "d4cda100982aabb8ed5ff4620552bca05574c3a9ecb899cfb9120f8a5c8ab537"
+      },
+      {
+        "name": "AgentDeck/.github/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/.github/workflows/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/.github/workflows/ci.yml",
+        "bytes": 812,
+        "sha256": "8a3c3184763c8776db7ff4446596af947d02f782db335d569fa5812d38566b20"
+      },
+      {
+        "name": "AgentDeck/scripts/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/scripts/start-windows.bat",
+        "bytes": 225,
+        "sha256": "f6b50c53afb4e78248fa615c0dcf2083c026941320acd20be96585be91599728"
+      },
+      {
+        "name": "AgentDeck/scripts/start-linux.sh",
+        "bytes": 194,
+        "sha256": "3810560edf5ce3505560c6492ce7305fab2b37c5b2eacfe806790bf51bd68413"
+      },
+      {
+        "name": "AgentDeck/scripts/start-macos.command",
+        "bytes": 141,
+        "sha256": "da67f7ac41be94ae8bb9972b7c1e615c552412fb27cc0649fe72a6328a841786"
+      },
+      {
+        "name": "AgentDeck/MANIFEST.in",
+        "bytes": 259,
+        "sha256": "ede1a4763e2eb16417402a652a1446d2a72ae26d8b58ffe9cb06d9678578459b"
+      },
+      {
+        "name": "AgentDeck/SECURITY.md",
+        "bytes": 6245,
+        "sha256": "db89d9f94967b9e9837b0a7fde66b4867528b02cc00d4172e4708b604e6a9b23"
+      },
+      {
+        "name": "AgentDeck/CONTRIBUTING.md",
+        "bytes": 8390,
+        "sha256": "4a7098729a844d944941ee3ac2f73921ee3f05b1ad475f157ec005963ac4431b"
+      },
+      {
+        "name": "AgentDeck/docs/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/docs/PROVIDERS.md",
+        "bytes": 1529,
+        "sha256": "d9ca29e8849948bfa0a52dc10d5f21c32a5c0f2669be432defb47d2c69491fbb"
+      },
+      {
+        "name": "AgentDeck/docs/mobile.png",
+        "bytes": 146030,
+        "sha256": "b137691a6e6856568d9914199b94b3e915dc9b8b83dc025e86a19b926cfc394d"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-thread.png",
+        "bytes": 136729,
+        "sha256": "2e160a1f06f020cb3c7fd8b1a1582fe42d7b2a6f8da861039a4e304f77da266c"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-usage.png",
+        "bytes": 100314,
+        "sha256": "1639f07092652442721c02b5d99ecc274bce29826a21383dfc6a45018cae6069"
+      },
+      {
+        "name": "AgentDeck/docs/V1-STATUS.md",
+        "bytes": 2162,
+        "sha256": "3a1675b01c4c31b568a666ba85cd63eba94bdafeb00a32f6a95bb272d6f7f9d6"
+      },
+      {
+        "name": "AgentDeck/docs/desktop.png",
+        "bytes": 166258,
+        "sha256": "4ebc7a0f053f27da142e4ee9f1de0dad35947335555a0fbb0e02c173ff415cea"
+      },
+      {
+        "name": "AgentDeck/docs/mobile-board.png",
+        "bytes": 146558,
+        "sha256": "8f567bdde81bad19ae3bc595dd55e7c566a6ac625d1370e65b2545f0ce2966a2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/agentdeck/remote.py",
+        "bytes": 1588,
+        "sha256": "d084a033cc3b91e551fa60dd72ea0b06c5b185d79eb67ba8274c6f5b4180614c"
+      },
+      {
+        "name": "AgentDeck/agentdeck/models.py",
+        "bytes": 5554,
+        "sha256": "582447b8f77f72142e056267ed22b356d1213e38424bd70928c7f2a608fe98b2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/workspace.py",
+        "bytes": 2150,
+        "sha256": "5d067bac0b84e7809727874421b6c9ca4d085de3bfb9e722e852b546f6a243aa"
+      },
+      {
+        "name": "AgentDeck/agentdeck/store.py",
+        "bytes": 17973,
+        "sha256": "e024f91e5d949fac3c91f0b33f74a1d329dcf3329afb0888147d39009a030ae1"
+      },
+      {
+        "name": "AgentDeck/agentdeck/server.py",
+        "bytes": 21790,
+        "sha256": "1298c84f2cbe7e686f3854ddcc086ad87d435b489c835cf8155128be8e3e933a"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__init__.py",
+        "bytes": 94,
+        "sha256": "4d6b84d3c3284043ab51d15491cb94e0d6a90396e949a9e00fea7a104ea422f8"
+      },
+      {
+        "name": "AgentDeck/agentdeck/__main__.py",
+        "bytes": 6044,
+        "sha256": "e5cd9efac4cdd5edb3191c26a8904c3237766f09f5dfe27704d78afaa8ad733c"
+      },
+      {
+        "name": "AgentDeck/agentdeck/scheduler.py",
+        "bytes": 6360,
+        "sha256": "c50c0fb8ec2d8c3932b8dfd78700015c8aed624422948c928e06f46c5942dc23"
+      },
+      {
+        "name": "AgentDeck/agentdeck/qr.py",
+        "bytes": 5118,
+        "sha256": "bd596b8b13f3b1fe2b06a0396b720fc99d74205fc53bf699e94739c9d807bb03"
+      },
+      {
+        "name": "AgentDeck/agentdeck/security.py",
+        "bytes": 2329,
+        "sha256": "a5694229941ab017fd3478d8011c84e0901966092ab02a1a0aeda02058764d6f"
+      },
+      {
+        "name": "AgentDeck/agentdeck/vault.py",
+        "bytes": 4294,
+        "sha256": "3cf672f359fbe9af6fd3a1c55afb7d6771f49193b810e527285ea7010539f748"
+      },
+      {
+        "name": "AgentDeck/agentdeck/adapters.py",
+        "bytes": 16386,
+        "sha256": "eb5f3653c5a3a23506d94adce0cca933a679bf0de1315a71cf7d9b8046bf3a87"
+      },
+      {
+        "name": "AgentDeck/agentdeck/config.py",
+        "bytes": 3025,
+        "sha256": "dc36213af9b7013ae18beb6242033d988019e73452cefaf48e9d8f75a0f7474e"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sw.js",
+        "bytes": 1486,
+        "sha256": "e89280a9cce5ef2f9f376ff58cd0510e67ee7b83df77c3570c9dc046d9b8a5aa"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/manifest.webmanifest",
+        "bytes": 531,
+        "sha256": "2a610769db719ee8f4a7297f3eb98ee46ae3fa1af2976a06289ce46957bbc373"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/index.html",
+        "bytes": 5928,
+        "sha256": "1186d1d13bcaa22840c079403fe19ae5f3cc93bd127271f2ecc1180027a990d0"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icons.js",
+        "bytes": 5596,
+        "sha256": "c5e461e6b5ef282a4e060881b05bc077d4f14b4777677b0983a07d299298a600"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/review.css",
+        "bytes": 8497,
+        "sha256": "2998393e4ef1edc8613cacb2f7668d4462bb22bee3ec8ddf0e70d04a73bceb79"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/mobile.js",
+        "bytes": 3605,
+        "sha256": "85a95de83117a4e5f08e37350379fb479b5d179507fcff277e0d3b24c112a402"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-192.png",
+        "bytes": 3482,
+        "sha256": "6e957606e240775006d40a8bbd95986f5850bb3c00c991afd7e6c230f83539bd"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/style.css",
+        "bytes": 11414,
+        "sha256": "e232ee96b2e4424c175db5a9614f59041276465936e5ec76f9e3530751518a57"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/deck.svg",
+        "bytes": 939,
+        "sha256": "91d9713f5905b2e96db62873a37818f01115ee493bc646707eb4a8af611dd756"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sidebar.css",
+        "bytes": 7636,
+        "sha256": "651d1d3c1af84a22bd89c66aecc4ccba7e64708e817df9cc1435700c50579df2"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon.svg",
+        "bytes": 287,
+        "sha256": "0001b6fc570a67e92ad9e33efa989ac617606a433128d4cee686a550a48c2e0d"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/app.js",
+        "bytes": 46965,
+        "sha256": "c1a8f021c12ca5d9d774499fb2086f9866d1cc545da1a447c3af748729ba2f96"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/base.css",
+        "bytes": 7526,
+        "sha256": "835d37ec2bca4c310360eb24c5926f5d3f4b81ca722dc2a226f50779d68556ee"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/sidebar.js",
+        "bytes": 12277,
+        "sha256": "c4a988294ad6dd473ea04af0dc6cb1d32302cda3f539f5d65dca86fc213ad04a"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/mobile.css",
+        "bytes": 6619,
+        "sha256": "39f132ac8fb6f234e8216b84d985c98d5394d092616b8ceee626e106f1a093de"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/icon-512.png",
+        "bytes": 10125,
+        "sha256": "c7a1f4ffb3f0e433f9f38429bdccde981e6b8b9c791d4cd9ba866cde13e69082"
+      },
+      {
+        "name": "AgentDeck/agentdeck/static/review.js",
+        "bytes": 13745,
+        "sha256": "061d3d145229c86aee1b6c1b370b1c2aa976fa31e7249c97d918e8b15aa0eca4"
+      },
+      {
+        "name": "AgentDeck/tools/",
+        "bytes": 0,
+        "sha256": null
+      },
+      {
+        "name": "AgentDeck/tools/browser_check.py",
+        "bytes": 13714,
+        "sha256": "00a1f3f0e38a7dbc22801281ea7237bb92d21f8d4acebc21c04c9d48218a3d42"
+      },
+      {
+        "name": "AgentDeck/CHANGELOG.md",
+        "bytes": 4199,
+        "sha256": "a9e60335a6d78ff150904bee490ffffb4739b9f3d46ccb78ee05ebed245b4196"
+      },
+      {
+        "name": "AgentDeck/.gitignore",
+        "bytes": 223,
+        "sha256": "d2200a7571616eb0aa0054f4a63adfff89e43639c1980df54f26345abdc3f755"
+      },
+      {
+        "name": "AgentDeck/README.zh-CN.md",
+        "bytes": 17027,
+        "sha256": "69f44112424a95e905f115c1aa656035ed8096cfc00d0ad8edebade1ea4f387d"
+      },
+      {
+        "name": "AgentDeck/pyproject.toml",
+        "bytes": 821,
+        "sha256": "b7f905f43979e4dec5fdab4408d324477da4ef289e8f1b3d5d8780db80409316"
+      },
+      {
+        "name": "AgentDeck/commands.example.json",
+        "bytes": 171,
+        "sha256": "273d8413bc0e26b9be4e2c3105ff7016b544cd38b6234b9a2578a7f478141f53"
+      }
+    ]
+  }
+]

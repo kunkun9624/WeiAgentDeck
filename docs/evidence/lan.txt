@@ -1,0 +1,2 @@
+Linux test runtime, resolve_host(auto)
+SKIP  No usable private LAN listener. Auto fallback is loopback, so physical phone / Wi-Fi connectivity is unverified.

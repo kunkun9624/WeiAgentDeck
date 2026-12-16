@@ -1,0 +1,4 @@
+start-linux.sh HTTP dynamic port, launch hook, pairing state and clean exit OK
+start-linux.sh TLS dynamic port, launch hook, pairing state and clean exit OK
+start-macos.command HTTP dynamic port, launch hook, pairing state and clean exit OK
+start-macos.command TLS dynamic port, launch hook, pairing state and clean exit OK

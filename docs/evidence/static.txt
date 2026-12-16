@@ -1,0 +1,15 @@
+version: 0.12.0
+license: GNU General Public License, version 3
+PASS Both POSIX launchers
+1.7.12
+PASS CI workflow
+v24.24.0
+PASS agentdeck/static/app.js
+PASS agentdeck/static/chat.js
+PASS agentdeck/static/connections.js
+PASS agentdeck/static/icons.js
+PASS agentdeck/static/mobile.js
+PASS agentdeck/static/panels.js
+PASS agentdeck/static/review.js
+PASS agentdeck/static/sidebar.js
+PASS agentdeck/static/sw.js

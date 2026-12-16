@@ -1,0 +1,7 @@
+include LICENSE README*.md CONTRIBUTING.md SECURITY.md CHANGELOG.md commands.example.json
+recursive-include docs *.png *.md *.json *.txt
+recursive-include tests *.py
+include tools/browser_check.py
+recursive-include scripts *.sh *.command *.bat
+recursive-include agentdeck *.py
+include .github/workflows/ci.yml

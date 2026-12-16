@@ -1,0 +1,7 @@
+{
+  "commands": {
+    "codex": ["codex", "exec", "-"],
+    "claude": ["claude", "-p"],
+    "gemini": ["gemini", "-p", "Follow the task supplied on standard input."]
+  }
+}

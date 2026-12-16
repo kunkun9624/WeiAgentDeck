@@ -1,0 +1,24 @@
+Round 1 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 0.99s
+Round 2 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.23s
+Round 3 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.17s
+Round 4 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.13s
+Round 5 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.07s
+Round 6 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.42s
+Round 7 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.36s
+Round 8 (Linux Python 3.10, both POSIX launchers)
+..                                                                       [100%]
+2 passed in 1.33s

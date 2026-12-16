@@ -1,0 +1,7 @@
+Host CLI version codex-cli 0.172.0-alpha.2 (local, no account or cloud calls)
+PASS Codex --version reject failed
+PASS Codex --version approve completed
+PASS Separate chat identifiers, approval inbox, per-chat drafts, keyboard send
+PASS Search, 13 entries incl. Codex, 4000-character draft and six composer sizes
+PASS Session restore without fragment, introduction not repeated
+PASS Disconnect removes token, reload returns to pairing, no page errors

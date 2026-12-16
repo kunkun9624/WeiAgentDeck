@@ -1,0 +1,202 @@
+/* Same panes and draft at every width. On a phone the bottom bar selects
+   the one visible pane; each pane keeps its own scroll position. */
+#mobile-nav { display: none; }
+
+@media (max-width: 759px) {
+  #gate {
+    grid-template-columns: minmax(0, 1fr);
+    height: 100vh;
+    height: 100dvh;
+    min-height: 0;
+    padding: max(12px, env(safe-area-inset-top)) max(12px, env(safe-area-inset-right))
+             max(12px, var(--safe)) max(12px, env(safe-area-inset-left));
+  }
+  #gate .pair-box { min-width: 0; padding: 18px; }
+  #app {
+    position: fixed;
+    inset: var(--phone-offset, 0px) 0 auto;
+    width: 100%;
+    height: 100vh;
+    height: var(--phone-height, 100dvh);
+    display: flex;
+    flex-direction: column;
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+    overflow: hidden;
+    font-size: 14px;
+  }
+  #app #desk {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+  }
+  #desk > :is(#sidebar, #workspace, #review, #usage) {
+    grid-area: 1 / 1;
+    height: 100%;
+    width: 100%;
+    min-height: 0;
+    min-width: 0;
+    border-inline: 0;
+  }
+  #app #statusbar, #app .split, #app #shortcut,
+  #app:not([data-view="tasks"]) #sidebar,
+  #app:not([data-view="thread"]) #workspace,
+  #app:not([data-view="review"]) #review,
+  #app:not([data-view="usage"]) #usage { display: none; }
+  #app[data-view="tasks"] #sidebar,
+  #app[data-view="thread"] #workspace,
+  #app[data-view="review"] #review {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #app[data-view="usage"] #usage {
+    display: block;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  #app .pane-head h2 { font-size: 15px; }
+
+  #app #top {
+    flex: none;
+    gap: 4px;
+    padding: env(safe-area-inset-top, 0px) 6px 0 14px;
+    height: calc(48px + env(safe-area-inset-top, 0px));
+    background: var(--rail);
+  }
+  #top #home { font-size: 15px; gap: 8px; padding-inline: 0; }
+  #top #home :is(svg, img) { width: 21px; height: 21px; }
+  #top #inbox, #top #monitor, #top #review-back, #top #show-usage { display: none; }
+  #top #project { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #top #connection { padding: 0 6px; }
+  #top :is(#settings, #show-agents, #connection) { min-height: 42px; }
+  #top :is(#settings, #show-agents) { min-width: 40px; }
+  #top :is(#show-agents, #settings) svg { height: 18px; width: 18px; }
+  #top :is(#show-agents, #settings) span { display: none; }
+
+  /* Maintain a usable log viewport above the keyboard. The viewport inset is
+     applied to navigation only, never to both navigation and the composer. */
+  #thread-head { padding: 0 6px 0 14px; gap: 4px; }
+  #task-title { flex: 1; min-width: 0; }
+  #thread-head .thread-tools { flex-shrink: 0; gap: 0; }
+  #timeline { min-height: 0; overscroll-behavior-y: contain; }
+  #workspace #compose-area { flex: none; padding: 8px 12px 12px; }
+  #composer #prompt {
+    min-height: 42px;
+    max-height: min(132px, 24vh);
+    max-height: min(132px, 24dvh);
+    font-size: 16px;
+    resize: none;
+  }
+  #composer .composer-tools { gap: 6px; min-width: 0; }
+  #composer .agent-picker { min-width: 0; }
+  #composer #agent { max-width: 100%; }
+  #composer #send { min-width: 40px; min-height: 40px; flex-shrink: 0; }
+  #app[data-keyboard="open"] #mobile-nav { display: none; }
+  #app[data-keyboard="open"] #compose-area { padding-bottom: 6px; }
+
+  #mobile-nav {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    padding-bottom: var(--safe);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+    touch-action: manipulation;
+    user-select: none;
+  }
+  #mobile-nav button {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    height: 58px;
+    color: var(--sub);
+    letter-spacing: .015em;
+    font-size: 11px;
+    line-height: 1.15;
+    font-weight: 500;
+    position: relative;
+    padding: 1px 0 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  #mobile-nav button:active { background: var(--hover); }
+  #mobile-nav button:focus-visible { outline-offset: -2px; }
+  #mobile-nav button[aria-current="page"] { color: var(--accent); }
+  #mobile-nav button[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    width: 36px;
+    top: -1px;
+    height: 2px;
+    background: currentColor;
+  }
+  .nav-symbol { position: relative; display: block; }
+  .nav-symbol svg { display: block; }
+  .nav-count {
+    position: absolute;
+    left: calc(100% - 3px);
+    top: -4px;
+    min-width: 14px;
+    padding: 0 3px;
+    border-radius: 4px;
+    outline: 2px solid var(--panel);
+    background: var(--amber);
+    color: var(--rail);
+    font: 600 10px/14px var(--mono);
+    text-align: center;
+  }
+
+  #sheet {
+    width: 100%;
+    max-width: none;
+    max-height: 94vh;
+    max-height: calc(100dvh - env(safe-area-inset-top, 0px) - 18px);
+    margin: auto 0 0;
+    border-inline: 0;
+    border-bottom: 0;
+    border-radius: 10px 10px 0 0;
+    padding: 0 env(safe-area-inset-right, 0px) var(--safe) env(safe-area-inset-left, 0px);
+  }
+  #sheet .dialog-head { flex: none; padding: 0 8px 0 16px; min-height: 50px; }
+  #sheet #content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  #sheet #actions { flex: none; flex-wrap: wrap; }
+  #sheet #actions .btn { flex: 1; }
+  #toast {
+    max-width: calc(100vw - 28px);
+    bottom: calc(70px + var(--safe));
+    overflow-wrap: anywhere;
+    pointer-events: none;
+  }
+}
+
+@media (max-width: 559px) {
+  #top #project, #top .top-divider { display: none; }
+}
+
+@media (max-width: 419px) {
+  #pair { flex-direction: column; }
+  #pair #key { min-height: 42px; }
+}
+
+@media (max-width: 359px) {
+  #app #top { gap: 0; padding-inline: 10px 4px; }
+  #top #home { font-size: 14px; gap: 6px; }
+  #workspace #compose-area { padding-inline: 8px; }
+  #composer #chars:not([hidden]) ~ #send { padding-inline: 0; }
+  #composer #chars:not([hidden]) ~ #send span { display: none; }
+}
+
+/* Short landscape screens and small visual viewports while editing. */
+@media (max-width: 759px) and (max-height: 520px) {
+  #gate .pair-box h1 { margin-top: 12px; }
+  #app #top { height: calc(42px + env(safe-area-inset-top, 0px)); }
+  #mobile-nav button { flex-direction: row; gap: 7px; height: 44px; }
+  #mobile-nav .nav-count { top: -8px; }
+  #workspace #compose-area { padding-block: 4px 6px; }
+  #composer #prompt { min-height: 36px; max-height: 68px; }
+  #app[data-keyboard="open"] #top { display: none; }
+}

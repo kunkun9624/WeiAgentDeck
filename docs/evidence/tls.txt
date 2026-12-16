@@ -1,0 +1,4 @@
+TLS status b'HTTP/1.1 200 OK\r\nSer'
+TLS reverse proxy: paired, token fragment removed, remote and secure
+ZXing-C++ decoded browser-rendered private QR to exact original link
+9 SSE updates delivered through TLS proxy, challenge replacement and approval OK, zero HTTP errors, no browser exceptions

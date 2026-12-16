@@ -1,0 +1,4 @@
+Live encrypted storage test in a disposable HOME, local HTTP fixture, cryptography 50.0.0
+PASS  saved from Chromium, scrypt + AES-GCM file exists, no cleartext fixture key in app storage
+PASS  new server and new browser context, hidden key reused for model list and streamed message
+PASS  removed from UI, still absent after restart, zero uncaught page exceptions

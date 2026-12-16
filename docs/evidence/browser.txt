@@ -1,0 +1,17 @@
+Chromium 158.0.8127.0 / Python 3.12.16 / linux
+PASS  Three-step onboarding, chat list, demo progress, cancelled decision, approval, Diff, rejection, + menu
+PASS  Real disposable workspace: preview, approved create, rejected overwrite, approved update
+PASS  Tabs at 320/759px, composer fit, remote entry, static-only PWA cache
+PASS  Desktop keyboard submission, live logs, phone approval, draft retention, Diff colors/line numbers, usage
+PASS  Desktop 1100/1440px three panes, divider drag
+PASS  Escaped user text, desktop reject, retry, Ctrl+K search, filter, deletion
+PASS  Parallel log tails, queue release, request switching, cancellation
+PASS  HTTP fixture: wrong key (401) on discovery and chat, model picker, temporary key, held SSE delta, second turn context, removal
+PASS  Codex CLI help, keyless Ollama-compatible HTTP fixture, isolated history
+PASS  Browser denied notifications, accurate fallback message and off state
+PASS  Template insert/create/edit/delete, FAQ, notification toggle, workspace file isolation, English workspace
+PASS  Mock Notification API: permission accepted, private approval reminder, toggle off
+PASS  Loopback proxy mode: QR show/hide, remote challenge replacement and approval
+PASS  New selection survives a delayed snapshot
+PASS  Approval confirmed from a newer card while the summary lags
+PASS  No uncaught page errors

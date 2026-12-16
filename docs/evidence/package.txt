@@ -1,0 +1,5 @@
+Successfully built agentdeck-1.0.0rc1.tar.gz and agentdeck-1.0.0rc1-py3-none-any.whl
+AgentDeck 1.0.0rc1
+PASS  command and module from a clean offline wheel installation, outside checkout
+PASS  sdist contains license, bilingual quick start, launchers, tests and screenshots
+PASS  authenticated state, root document and all 22 UI assets served byte-for-byte from installed wheel

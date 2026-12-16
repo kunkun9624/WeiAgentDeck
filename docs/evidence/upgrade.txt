@@ -1,0 +1,10 @@
+Python 3.13.5
+v0.1.0
+Created fixture using unmodified v0.1.0 Store
+PASS  v1.0.0rc1 migration and repeat open: completed logs, patch, usage and approved decision retained, interrupted request cancelled, queued state preserved, defaults assigned, SQLite integrity and foreign keys OK
+v0.2.0
+Created fixture using unmodified v0.2.0 Store
+PASS  v1.0.0rc1 migration and repeat open: completed logs, patch, usage and approved decision retained, interrupted request cancelled, queued state preserved, defaults assigned, SQLite integrity and foreign keys OK
+v1.0.0-dev
+Created fixture using unmodified v1.0.0 Store
+PASS  v1.0.0rc1 migration and repeat open: completed logs, patch, usage and approved decision retained, interrupted request cancelled, queued state preserved, defaults assigned, SQLite integrity and foreign keys OK

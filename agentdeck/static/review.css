@@ -1,0 +1,252 @@
+/* Inspector. One vertical scroll region for the pending request and all files. */
+#review {
+  --inset: 16px;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--panel);
+}
+.review-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.review-body > * { flex: none; min-width: 0; }
+.review-row, #review h3, .usage-summary h3 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.review-row { justify-content: space-between; min-height: 24px; }
+#review h3, .usage-summary h3 { font-size: 12px; font-weight: 600; }
+#review .pane-head h2 svg, .usage-summary .pane-head svg { color: var(--sub); }
+#review [data-review="history"], #review [data-review="usage"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 30px;
+  color: var(--muted);
+  font-size: 12px;
+}
+#review [data-review="history"][aria-pressed="true"] { color: var(--accent); }
+.review-context { display: none; }
+.review-empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.6;
+  padding: 46px var(--inset);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  text-align: center;
+}
+.review-queue { border-bottom: 1px solid var(--border); padding: 12px var(--inset) 8px; }
+.review-queue h3 { color: var(--sub); margin-bottom: 3px; }
+.review-queue h3 span { color: var(--muted); font: 11px var(--mono); }
+.review-queue > div { max-height: 128px; margin-inline: -6px; overflow-y: auto; }
+.review-queue button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 4px;
+  width: 100%;
+  min-height: 32px;
+  padding-inline: 6px;
+  font-size: 12px;
+}
+.review-queue button svg:first-child, .approval-card h3 svg { color: var(--amber); }
+.review-queue button svg:last-child { color: var(--muted); }
+.review-queue time { margin-left: auto; font: 11px var(--mono); color: var(--sub); }
+
+.approval-card { padding: 14px var(--inset) 0; }
+.review-timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--sub);
+}
+.review-timer time {
+  font: 12px var(--mono);
+  color: var(--amber);
+}
+.approval-card pre, .review-records pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  background: var(--rail);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  border-radius: 4px;
+  margin: 9px 0 7px;
+}
+.approval-card p, .review-records p {
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+.review-actions {
+  padding: 12px var(--inset) 16px;
+  display: flex;
+  gap: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.review-actions .btn { flex: 1; min-height: 32px; }
+.review-records article { padding: var(--inset); border-bottom: 1px solid var(--border); }
+.review-records time { color: var(--muted); font-size: 11px; }
+
+/* Each unified hunk keeps stable old and new line gutters in either wrap mode. */
+#diff { padding: 8px var(--inset) var(--inset); }
+#diff .review-row { justify-content: flex-start; gap: 10px; min-height: 36px; margin-bottom: 6px; }
+.diff-tools { display: flex; align-items: center; margin-left: auto; gap: 3px; }
+.diff-stats { display: inline-flex; gap: 7px; white-space: nowrap; font: 12px var(--mono); }
+.diff-stats span:first-child { color: var(--green); }
+.diff-stats span:last-child { color: var(--red); }
+.diff-file {
+  border: 1px solid var(--border);
+  background: var(--bg);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.diff-file + .diff-file { margin-top: 9px; }
+.diff-file summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 9px;
+  background: var(--raised);
+  min-height: 34px;
+  font: 12px var(--mono);
+  user-select: none;
+}
+.diff-file summary::-webkit-details-marker { display: none; }
+.diff-file summary svg { color: var(--muted); }
+.diff-file:not([open]) summary svg:first-child { transform: rotate(-90deg); }
+.diff-file summary .diff-stats { margin-left: auto; }
+.diff-codebox { overflow-x: auto; }
+.diff-codebox code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  padding-bottom: 6px;
+  line-height: 21px;
+  tab-size: 4;
+  color: var(--sub);
+}
+#diff.is-wrapped code { width: 100%; }
+.diff-hunk, .diff-note { display: block; padding: 2px 9px; color: var(--muted); white-space: pre; }
+.diff-hunk { background: #1c212b; color: var(--accent); }
+.diff-line {
+  display: grid;
+  grid-template-columns: 5.2ch 5.2ch 2.5ch minmax(0,1fr);
+  padding-right: 6px;
+}
+/* Align each column to the longest line number in this file. */
+@supports (grid-template-columns: subgrid) {
+  .diff-codebox code {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(3.2ch, max-content)) 2.5ch minmax(0,1fr);
+  }
+  .diff-codebox code > span { grid-column: 1 / -1; }
+  .diff-line { grid-template-columns: subgrid; }
+}
+.diff-line .old-line, .diff-line .new-line {
+  color: var(--muted);
+  font-size: 11px;
+  padding-left: .6ch;
+  text-align: right;
+  user-select: none;
+  overflow: hidden;
+}
+.diff-sign { text-align: center; white-space: pre; }
+.diff-code { white-space: pre; }
+.is-wrapped :is(.diff-hunk, .diff-code, .diff-note) { white-space: pre-wrap; overflow-wrap: anywhere; }
+.diff-line.added { background: #192b24; color: #b0d9bf; }
+.diff-line.removed { background: #301f23; color: #e1b1b4; }
+.added .diff-sign, .added .new-line { color: var(--green); }
+.removed .diff-sign, .removed .old-line { color: var(--red); }
+
+/* Selected run and assistant totals share alignment and number formatting. */
+.review-usage {
+  margin-top: auto;
+  padding: 10px var(--inset) 16px;
+  border-top: 1px solid var(--border);
+}
+.usage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0,1fr));
+  gap: 6px;
+  margin-top: 9px;
+}
+.usage-metrics dt { color: var(--muted); font-size: 11px; }
+.usage-metrics dd {
+  color: var(--text);
+  font: 13px/1.5 var(--mono);
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.usage-estimate { color: var(--muted); font-size: 11px; font-weight: 400; }
+#content .usage-summary .pane-head { display: none; }
+.usage-summary .usage-metrics { grid-template-columns: repeat(4, minmax(0,1fr)); }
+.usage-summary section { padding-block: 16px; border-top: 1px solid var(--border); }
+#usage .usage-body { padding: 0 16px 18px; }
+.usage-total { display: flex; gap: 6px; flex-wrap: wrap; padding-block: 14px; color: var(--sub); }
+.usage-total strong { color: var(--text); }
+.usage-total span { margin-inline: 4px; }
+.usage-note {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+}
+@media (hover: hover) {
+  #review [data-review="history"]:hover, #review [data-review="usage"]:hover { color: var(--text); }
+  .review-queue button:hover, .diff-file summary:hover { background: var(--hover); }
+}
+@media (max-width: 1099px) {
+  /* The thread is hidden, so the task and assistant must be visible here too. */
+  .review-context { display: block; padding: 14px var(--inset); border-bottom: 1px solid var(--border); }
+  .review-context div { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--sub); }
+  .review-context .tag { margin-left: auto; }
+  .review-context p { margin-top: 6px; overflow-wrap: anywhere; white-space: pre-wrap; }
+}
+@media (max-width: 759px) {
+  #review { --inset: 14px; }
+  #review h3, .usage-summary h3 { font-size: 13px; }
+  #review [data-review="history"], #review [data-review="usage"] { min-height: 42px; font-size: 13px; }
+  .review-queue button { min-height: 44px; font-size: 13px; }
+  .review-queue > div { max-height: 132px; }
+  .review-body { scroll-padding-bottom: 70px; }
+  .review-actions {
+    order: 10;
+    position: sticky;
+    bottom: 0;
+    background: var(--panel);
+    padding: 10px var(--inset);
+    border-top: 1px solid var(--border);
+    border-bottom: 0;
+  }
+  .review-actions .btn { min-height: 44px; }
+  #diff .review-row { min-height: 44px; gap: 7px; }
+  .diff-tools { gap: 0; }
+  .diff-tools .icon-btn { width: 40px; }
+  .diff-file summary { min-height: 42px; }
+  .diff-codebox code { line-height: 22px; }
+  .review-usage { padding-top: 4px; }
+  .review-usage .usage-metrics { margin-top: 1px; }
+  .usage-metrics dt { font-size: 12px; }
+  .usage-metrics dd { font-size: 14px; }
+  .approval-card p, .review-records p { font-size: 13px; }
+}
+@media (max-width: 374px) {
+  .usage-summary .usage-metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px; }
+}

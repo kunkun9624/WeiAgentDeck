@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="从手机派发本机任务，查看实时日志，审批并审查变更。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="指挥台">
+  <title>AgentDeck · 指挥台</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/sidebar.css">
+  <link rel="stylesheet" href="/review.css">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/mobile.css">
+  <link rel="stylesheet" href="/chat.css">
+  <link rel="stylesheet" href="/connections.css">
+  <script defer src="/icons.js"></script>
+  <script defer src="/sidebar.js"></script>
+  <script defer src="/review.js"></script>
+  <script defer src="/mobile.js"></script>
+  <script defer src="/connections.js"></script>
+  <script defer src="/panels.js"></script>
+  <script defer src="/chat.js"></script>
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <noscript>请启用 JavaScript。 JavaScript is required.</noscript>
+  <section id="gate">
+    <div class="pair-box">
+      <div class="brand"><img width="25" height="25" src="/icon.svg" alt="">AgentDeck
+        <button type="button" class="btn" id="pair-language">English</button>
+      </div>
+      <h1 id="pair-title">连接本机</h1>
+      <p id="pair-help"></p>
+      <form id="pair" hidden>
+        <input type="password" id="key" aria-label="链接或令牌" placeholder="终端链接或令牌" required maxlength="1024" autocomplete="off" spellcheck="false">
+        <button id="link" class="btn primary">连接</button>
+      </form>
+      <p id="connection-message" role="status">连接中…</p>
+    </div>
+  </section>
+  <div id="chat" hidden>
+    <nav id="chat-nav" aria-label="主导航">
+      <span id="rail-logo"></span>
+      <button type="button" data-tab="chats">消息</button>
+      <button type="button" data-tab="agents">助手</button>
+      <button type="button" data-tab="me">我</button>
+    </nav>
+    <section id="chat-index">
+      <header id="chat-top">
+        <div><span id="chat-brand">AgentDeck</span><i id="chat-online"></i></div>
+        <div class="spacer"></div>
+        <button type="button" id="chat-new" data-action="new"></button>
+      </header>
+      <div id="chat-searchbox"><label for="chat-search" id="search-symbol"></label>
+        <input id="chat-search" type="search" autocomplete="off" spellcheck="false">
+        <kbd id="chat-hotkey"></kbd>
+      </div>
+      <div id="chat-rows"></div>
+    </section>
+    <main id="chat-thread">
+      <header id="chat-head">
+        <button type="button" id="chat-back"></button>
+        <div id="chat-title"></div>
+        <button type="button" id="chat-more" data-action="more"></button>
+      </header>
+      <div id="chat-log" role="log" aria-live="polite" tabindex="0"></div>
+      <form id="chat-form">
+        <div id="chat-compose">
+          <button type="button" id="chat-plus" aria-controls="plus-menu" aria-expanded="false"></button>
+          <textarea rows="1" id="chat-input" maxlength="4000" required></textarea>
+          <button type="submit" id="chat-send" disabled></button>
+        </div>
+        <div id="plus-menu" hidden></div>
+      </form>
+    </main>
+  </div>
+  <div id="app" data-view="tasks" hidden>
+    <header id="top">
+      <button id="home" type="button" class="brand" aria-label="AgentDeck"></button>
+      <span class="top-divider"></span>
+      <span id="project"></span>
+      <div class="spacer"></div>
+      <button type="button" id="back-chat"></button>
+      <button id="review-back" type="button"></button>
+      <button id="connection" type="button"><i></i><span id="sync" role="status"></span></button>
+      <span class="top-divider"></span>
+      <button id="monitor" type="button"></button>
+      <button id="inbox" type="button"></button>
+      <button id="show-usage" type="button" class="icon-btn"></button>
+      <button id="show-agents" type="button" class="icon-btn"></button>
+      <button id="settings" type="button" class="icon-btn"></button>
+    </header>
+    <div id="desk">
+      <aside id="sidebar" aria-label="任务"></aside>
+      <div id="split-left" class="split" role="separator" aria-orientation="vertical" tabindex="0" aria-controls="sidebar"></div>
+      <main id="workspace">
+        <div class="pane-head" id="thread-head">
+          <div id="task-title"></div>
+          <div class="thread-tools">
+            <button id="retry" type="button" class="icon-btn"></button>
+            <button id="stop" type="button" class="icon-btn"></button>
+            <button id="delete" type="button" class="icon-btn"></button>
+            <button id="show-review" type="button" class="btn"></button>
+          </div>
+        </div>
+        <div id="timeline" tabindex="0">
+          <section id="messages"></section>
+          <section id="terminal" class="log-block" hidden>
+            <div id="log-head">
+              <h3 id="log-title"></h3><span id="line-count" class="mono"></span>
+              <span class="spacer"></span>
+              <button type="button" id="follow" class="icon-btn"></button>
+              <button type="button" id="copy-log" class="icon-btn"></button>
+              <button type="button" id="expand-log" class="icon-btn"></button>
+            </div>
+            <div id="logs" role="log" aria-live="off" tabindex="0"></div>
+          </section>
+          <div id="result"></div>
+        </div>
+        <div id="compose-area">
+          <form id="composer">
+            <textarea id="prompt" rows="2" maxlength="4000" required placeholder="描述一个新任务…" aria-label="任务内容"></textarea>
+            <div class="composer-tools">
+              <label class="agent-picker">
+                <span id="picker-label"></span>
+                <select id="agent" aria-label="选择助手"></select>
+              </label>
+              <button id="templates" class="icon-btn" type="button"></button>
+              <span class="spacer"></span>
+              <span id="chars" class="mono" hidden></span>
+              <span id="shortcut"></span>
+              <button id="send" class="btn primary" type="submit" disabled></button>
+            </div>
+          </form>
+          <div id="compose-hint"></div>
+        </div>
+      </main>
+      <div id="split-right" class="split" role="separator" aria-orientation="vertical" tabindex="0" aria-controls="review"></div>
+      <aside tabindex="-1" id="review" aria-label="变更与审批"></aside>
+      <section id="usage" aria-label="用量" hidden></section>
+    </div>
+    <nav id="mobile-nav" aria-label="主导航">
+      <button type="button" data-view="tasks">任务</button>
+      <button type="button" data-view="thread">详情</button>
+      <button type="button" data-view="review">审批</button>
+      <button type="button" data-view="usage">用量</button>
+    </nav>
+    <footer id="statusbar"></footer>
+  </div>
+  <dialog id="sheet" aria-labelledby="sheet-title">
+    <div class="dialog-head"><h2 id="sheet-title"></h2>
+      <button type="button" class="icon-btn" id="close" aria-label="关闭"></button>
+    </div>
+    <div id="content"></div>
+    <div id="actions"></div>
+    <div id="sheet-error" role="alert" hidden></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>
