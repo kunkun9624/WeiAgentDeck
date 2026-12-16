@@ -10,8 +10,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: |
           unzip -o AgentDeck-1.0.0rc1.zip
-          mv AgentDeck/* AgentDeck/.[!.]* . 2>/dev/null || true
-          rmdir AgentDeck
+          cp -a AgentDeck/. .
+          rm -rf AgentDeck
           rm AgentDeck-1.0.0rc1.zip .github/workflows/unpack.yml
           git config user.name kunkun9624
           git config user.email ctrpxhz666@gmail.com
