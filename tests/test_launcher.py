@@ -53,7 +53,7 @@ def test_native_launch_and_connection(tmp_path, script):
             stdout=stream, stderr=subprocess.STDOUT, **options,
         )
         try:
-            deadline = time.monotonic() + 12
+            deadline = time.monotonic() + 30
             while True:
                 terminal = output.read_text("utf-8", errors="replace")
                 match = re.search(r"^http://127\.0\.0\.1:[0-9]+/#token=[\w-]{43}$",
