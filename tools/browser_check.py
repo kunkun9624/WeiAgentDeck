@@ -17,6 +17,7 @@ import sys
 import tempfile
 import threading
 import time
+import traceback
 from contextlib import ExitStack, contextmanager
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -415,8 +416,16 @@ def advanced(page):
 
 
 def check_layout(desk):
+    divider = desk.locator("#split-left")
+
+    def resize(width, height):
+        desk.set_viewport_size({"width": width, "height": height})
+        # The resize handler updates both panes on the next frame. Wait for
+        # stable geometry before sampling separate boxes or targeting the drag.
+        divider.hover(trial=True)
+
     for width in (1440, 1100):
-        desk.set_viewport_size({"width": width, "height": 864})
+        resize(width, 864)
         check_fit(desk)
         panes = [desk.locator(f"#{p}") for p in ("sidebar", "workspace", "review")]
         for pane in panes:
@@ -424,14 +433,16 @@ def check_layout(desk):
         left, center, right = [p.bounding_box() for p in panes]
         assert left["x"] + left["width"] <= center["x"] + 1
         assert center["x"] + center["width"] <= right["x"] + 1
-    desk.set_viewport_size({"width": 1440, "height": 900})
-    split = desk.locator("#split-left").bounding_box()
+    resize(1440, 900)
+    split = divider.bounding_box()
     before = desk.locator("#sidebar").bounding_box()["width"]
     x, y = split["x"] + split["width"] / 2, split["y"] + split["height"] / 2
     desk.mouse.move(x, y)
     desk.mouse.down()
     desk.mouse.move(x + 28, y, steps=5)
     desk.mouse.up()
+    # A late viewport resize alone can grow the sidebar without a real drag.
+    expect(divider).to_have_attribute("aria-valuenow", str(round(before) + 28))
     assert desk.locator("#sidebar").bounding_box()["width"] > before
     print("PASS  Desktop 1100/1440px three panes, divider drag")
 
@@ -770,4 +781,14 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except Exception as error:
+        if os.getenv("GITHUB_ACTIONS") == "true":
+            # Public annotations need a location, not private URLs or page text.
+            for frame in reversed(traceback.extract_tb(error.__traceback__)):
+                if frame.filename == __file__:
+                    print(f"::error file=tools/browser_check.py,line={frame.lineno}::"
+                          f"{frame.name}: {type(error).__name__}", flush=True)
+                    break
+        raise
