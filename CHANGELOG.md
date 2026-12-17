@@ -1,5 +1,9 @@
 # 更新记录 · Changelog
 
+## 未发布 · Unreleased
+
+- 统一品牌名：仓库已改名为 WeiAgentDeck，中英文 README 的标题与正文品牌名同步更新（启动命令 `python3 -m agentdeck` 与数据目录 `~/.agentdeck` 保持不变，旧链接自动跳转）。
+
 ## 1.0.0rc1 · 2026-12-16
 
 在 1.0.0 开发构建上继续开发。本版本为候选构建，外部服务和设备的验证范围见[自检报告](docs/SELF-CHECK.md)。
