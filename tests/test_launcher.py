@@ -49,7 +49,7 @@ def test_native_launch_and_connection(tmp_path, script):
     output = tmp_path / "terminal.log"
     with output.open("wb") as stream:
         process = subprocess.Popen(
-            [*args, "--no-open", "--port", "0", "--db", ":memory:"],
+            [*args, "--no-open", "--host", "127.0.0.1", "--port", "0", "--db", ":memory:"],
             stdout=stream, stderr=subprocess.STDOUT, **options,
         )
         try:
