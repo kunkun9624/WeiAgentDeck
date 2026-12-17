@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# Superseded branch pushes and PR revisions share a group. Keep manual
+# checks and tag builds independent, even for the same ref.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'workflow_dispatch' || github.ref_type == 'tag') && github.run_id || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -23,6 +29,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install ".[test,vault]"
       - run: python -m pytest -q
       - name: Check installed command and packaged UI
@@ -36,7 +44,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        # Keep native macOS checks on every change without relying on the
+        # arm64 queue. Tags and manual runs exercise both architectures.
+        os: >-
+          ${{ fromJSON((github.event_name == 'workflow_dispatch' || github.ref_type == 'tag')
+              && '["windows-latest", "macos-26-intel", "macos-latest"]'
+              || '["windows-latest", "macos-26-intel"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
@@ -46,6 +59,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: pyproject.toml
       - run: python -m pip install "pytest>=8"
       - run: python -m pytest -q tests/test_launcher.py tests/test_config.py tests/test_qr.py tests/test_remote_v1.py
 
@@ -60,6 +75,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
-      - run: python -m pip install playwright
+          cache: pip
+          cache-dependency-path: .github/workflows/ci.yml
+      - run: python -m pip install "playwright==1.66.0"
       - run: python -m playwright install --with-deps --only-shell chromium
-      - run: python tools/browser_check.py
+      - run: python -u tools/browser_check.py
+        timeout-minutes: 5
