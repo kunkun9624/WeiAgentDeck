@@ -1,4 +1,4 @@
-# AgentDeck
+# WeiAgentDeck
 
 [English](README.md) · [第一次运行](#第一次运行) · [换到手机](#换到手机) · [模型接入](docs/PROVIDERS.md) · [自检报告](docs/SELF-CHECK.md) · [安全说明](SECURITY.md) · [MIT](LICENSE)
 
@@ -62,7 +62,7 @@ notes.md
 
 ### 接入本机 CLI
 
-先在电脑上安装、登录并测试相应 CLI 的非交互模式。建议用低权限账户和临时项目副本。先停止原服务，按[本机开发说明](CONTRIBUTING.md)建好并激活 Python 虚拟环境。在 AgentDeck 根目录安装可选命令，再切换到目标项目目录运行。
+先在电脑上安装、登录并测试相应 CLI 的非交互模式。建议用低权限账户和临时项目副本。先停止原服务，按[本机开发说明](CONTRIBUTING.md)建好并激活 Python 虚拟环境。在 WeiAgentDeck 根目录安装可选命令，再切换到目标项目目录运行。
 
 ```sh
 python3 -m pip install -e .
@@ -76,7 +76,7 @@ agentdeck --enable-cli --concurrency 1 --open
 
 ## 换到手机
 
-进入 **我 → 远程连接** 查看当前地址、工具检测和配置提示。切换连接方式前先停止旧服务。电脑必须保持唤醒并运行 AgentDeck。连接成功后，先确认手机能看到刚才的演示记录。
+进入 **我 → 远程连接** 查看当前地址、工具检测和配置提示。切换连接方式前先停止旧服务。电脑必须保持唤醒并运行 WeiAgentDeck。连接成功后，先确认手机能看到刚才的演示记录。
 
 **同一可信 Wi-Fi** 下，可先用非敏感演示记录试连。
 
@@ -90,7 +90,7 @@ python3 -m agentdeck --host auto
 python3 -m agentdeck --host 192.168.1.20 --cert /path/to/cert.pem --key /path/to/key.pem
 ```
 
-**异地用 [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)** 时，让电脑和手机登录同一私有网络，开启 HTTPS，将访问权限限制到自己的设备。电脑在第一个终端运行 `tailscale serve 8765`，保持窗口开启。在第二个终端把下例域名替换为 Serve 实际显示的 HTTPS 域名，然后扫描 AgentDeck 打印的新二维码。
+**异地用 [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)** 时，让电脑和手机登录同一私有网络，开启 HTTPS，将访问权限限制到自己的设备。电脑在第一个终端运行 `tailscale serve 8765`，保持窗口开启。在第二个终端把下例域名替换为 Serve 实际显示的 HTTPS 域名，然后扫描 WeiAgentDeck 打印的新二维码。
 
 ```sh
 python3 -m agentdeck --public-url https://computer.example.ts.net
@@ -98,7 +98,7 @@ python3 -m agentdeck --public-url https://computer.example.ts.net
 
 **已有命名隧道** 时，先配置 [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) 或等效身份验证，仅允许本人访问。让同机代理将整个 HTTPS 站点转发到 `http://127.0.0.1:8765`，保留原始 Host 和 Authorization，关闭事件流缓冲。用上面的 `--public-url` 命令指定实际域名。frp 也需单独配置 HTTPS 和访问控制。[Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) 不支持本应用使用的 SSE。
 
-代理模式使用回环地址，不能与 `--host auto`、`--cert` 或 `--key` 同用。AgentDeck 不会代开隧道或修改防火墙。切勿将服务端口直接映射到公网。
+代理模式使用回环地址，不能与 `--host auto`、`--cert` 或 `--key` 同用。WeiAgentDeck 不会代开隧道或修改防火墙。切勿将服务端口直接映射到公网。
 
 ## 常用操作
 
@@ -111,7 +111,7 @@ python3 -m agentdeck --public-url https://computer.example.ts.net
 
 ## 常见问题
 
-**端口被占用或启动后立即退出？** 在含 `pyproject.toml` 的目录运行 `python3 -m agentdeck --port 0 --open`，让系统选择端口。确认 Python 版本和 SQLite 支持。若 macOS 解压后丢失执行权限，可在项目根目录运行 `sh scripts/start-macos.command`。同一数据库同一时间只能由一个 AgentDeck 服务打开。
+**端口被占用或启动后立即退出？** 在含 `pyproject.toml` 的目录运行 `python3 -m agentdeck --port 0 --open`，让系统选择端口。确认 Python 版本和 SQLite 支持。若 macOS 解压后丢失执行权限，可在项目根目录运行 `sh scripts/start-macos.command`。同一数据库同一时间只能由一个 WeiAgentDeck 服务打开。
 
 **手机打不开或提示令牌失效？** 检查手机与电脑是否同网、访客网络是否隔离、主机防火墙是否允许可信设备访问。不要在手机上打开 `127.0.0.1`。重新扫描最新的完整链接。若浏览器只显示连接页面，可粘贴完整链接或令牌。
 
