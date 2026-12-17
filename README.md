@@ -1,8 +1,8 @@
-# AgentDeck
+# WeiAgentDeck
 
 [简体中文](README.zh-CN.md) · [First run](#first-run) · [Connect a phone](#connect-a-phone) · [Providers](docs/PROVIDERS.md) · [Test report](docs/SELF-CHECK.md) · [Security](SECURITY.md) · [MIT](LICENSE)
 
-Run AgentDeck on your computer and chat with local tools and hosted models from a phone or desktop browser. Try sending “Add an API health check” to the demo assistant. Watch it prepare a patch, read the changed lines, then approve or reject the edit. You can try this without an account, API key or project.
+Run WeiAgentDeck on your computer and chat with local tools and hosted models from a phone or desktop browser. Try sending “Add an API health check” to the demo assistant. Watch it prepare a patch, read the changed lines, then approve or reject the edit. You can try this without an account, API key or project.
 
 <p align="center">
   <a href="docs/chats.png"><img src="docs/chats.png" width="36%" alt="Conversation list with tabs for chats, assistants and personal settings"></a>
@@ -62,7 +62,7 @@ On the host computer, open **Assistants → Model providers**. Choose a provider
 
 ### Connect a local CLI
 
-Install and sign in to the CLI on the host. Verify its noninteractive mode in a disposable checkout with a low-privilege account. Stop the previous server and [create and activate a Python virtual environment](CONTRIBUTING.md). Install the optional command from the AgentDeck root, then change to your target project.
+Install and sign in to the CLI on the host. Verify its noninteractive mode in a disposable checkout with a low-privilege account. Stop the previous server and [create and activate a Python virtual environment](CONTRIBUTING.md). Install the optional command from the WeiAgentDeck root, then change to your target project.
 
 ```sh
 python3 -m pip install -e .
@@ -76,7 +76,7 @@ For command overrides, copy [commands.example.json](commands.example.json) to a 
 
 ## Connect a phone
 
-Open **Me → Pair a device** to check the address, detected tools and setup instructions. Stop the previous server before switching modes. Keep your computer awake and AgentDeck running. Once paired, check that you can see your earlier demo on the phone.
+Open **Me → Pair a device** to check the address, detected tools and setup instructions. Stop the previous server before switching modes. Keep your computer awake and WeiAgentDeck running. Once paired, check that you can see your earlier demo on the phone.
 
 **On the same trusted Wi-Fi**, try a session with non-sensitive demo data.
 
@@ -90,15 +90,15 @@ Scan the terminal QR code or open the link on the host and reveal the code in th
 python3 -m agentdeck --host 192.168.1.20 --cert /path/to/cert.pem --key /path/to/key.pem
 ```
 
-**Away from home with [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)**, sign the computer and phone into the same tailnet. Enable HTTPS and limit access to your devices. Run `tailscale serve 8765` in one terminal and leave it open. In another, substitute the actual HTTPS hostname printed by Serve in the command below, then scan AgentDeck’s new QR code.
+**Away from home with [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve)**, sign the computer and phone into the same tailnet. Enable HTTPS and limit access to your devices. Run `tailscale serve 8765` in one terminal and leave it open. In another, substitute the actual HTTPS hostname printed by Serve in the command below, then scan WeiAgentDeck’s new QR code.
 
 ```sh
 python3 -m agentdeck --public-url https://computer.example.ts.net
 ```
 
-**For a named tunnel**, first protect the entire site with [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) or equivalent identity checks restricted to you. Proxy the HTTPS site to `http://127.0.0.1:8765` on the same computer. Preserve the original Host and Authorization headers and disable event-stream buffering. Run the command above with the real hostname. An frp deployment also requires separate HTTPS and access control. [Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) lack the SSE support that AgentDeck uses.
+**For a named tunnel**, first protect the entire site with [Cloudflare Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/self-hosted-public-app/) or equivalent identity checks restricted to you. Proxy the HTTPS site to `http://127.0.0.1:8765` on the same computer. Preserve the original Host and Authorization headers and disable event-stream buffering. Run the command above with the real hostname. An frp deployment also requires separate HTTPS and access control. [Quick Tunnels](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) lack the SSE support that WeiAgentDeck uses.
 
-Proxy mode binds to loopback and cannot be combined with `--host auto`, `--cert` or `--key`. AgentDeck leaves tunnel setup and firewall changes to you. Never forward the server port directly to the internet.
+Proxy mode binds to loopback and cannot be combined with `--host auto`, `--cert` or `--key`. WeiAgentDeck leaves tunnel setup and firewall changes to you. Never forward the server port directly to the internet.
 
 ## Everyday controls
 
@@ -111,7 +111,7 @@ Proxy mode binds to loopback and cannot be combined with `--host auto`, `--cert`
 
 ## FAQ
 
-**Port busy or launcher closed?** Run `python3 -m agentdeck --port 0 --open` from the directory containing `pyproject.toml` to select a free port. Check your Python version and SQLite support. If a macOS ZIP extractor dropped execute permissions, run `sh scripts/start-macos.command` from the project root. Only one AgentDeck server can open a given database at a time.
+**Port busy or launcher closed?** Run `python3 -m agentdeck --port 0 --open` from the directory containing `pyproject.toml` to select a free port. Check your Python version and SQLite support. If a macOS ZIP extractor dropped execute permissions, run `sh scripts/start-macos.command` from the project root. Only one WeiAgentDeck server can open a given database at a time.
 
 **Phone cannot connect or token expired?** Check Wi-Fi isolation, host firewall rules and whether both devices are on the expected network. The phone cannot reach your computer via `127.0.0.1`. Scan the newest link or paste the entire link or token into the pairing page.
 
